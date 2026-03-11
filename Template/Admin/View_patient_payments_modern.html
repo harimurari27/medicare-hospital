@@ -1,0 +1,161 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Set Payment - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-dollar-sign"></i> Set Patient Payment</h1>
+                <p class="lead">Configure payment amount for patient treatment</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Messages -->
+                {% for mes in messages %}
+                <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> {{ mes }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+
+                <!-- Patient Information Card -->
+                <div class="card card-modern mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user"></i> Patient Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Patient Name</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-user text-primary"></i> {{ Patient_data.name }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Phone Number</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-phone text-success"></i> {{ Patient_data.phone }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Age</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-birthday-cake text-info"></i> {{ Patient_data.age }} years</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Department</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-stethoscope text-warning"></i> {{ Patient_data.problem }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Doctor</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-user-md text-success"></i> {{ Patient_data.doctor_name }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Status</label>
+                                <p class="fw-bold mb-0">
+                                    {% if Patient_data.status == 'Approved' %}
+                                        <span class="badge bg-success">{{ Patient_data.status }}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">{{ Patient_data.status }}</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Form Card -->
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-dollar-sign"></i> Set Payment Amount</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" class="form-modern">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user text-primary"></i> Patient Name *
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ Patient_data.name }}" readonly>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="amount" class="form-label">
+                                    <i class="fas fa-rupee-sign text-success"></i> Payment Amount (₹) *
+                                </label>
+                                <input type="number" class="form-control" id="amount" name="amount" placeholder="Enter amount in rupees" required min="0">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i> Enter the total treatment cost
+                                </small>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary-modern btn-modern btn-lg">
+                                    <i class="fas fa-save"></i> Set Payment Amount
+                                </button>
+                                <a href="{% url 'All_Patient_information' %}" class="btn btn-outline-secondary btn-modern">
+                                    <i class="fas fa-arrow-left"></i> Back to Patients
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Information Card -->
+                <div class="card card-modern mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Payment Process</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Admin sets the payment amount based on treatment
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Patient receives notification about payment
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Patient can make payment through the portal
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-success"></i> After payment, patient can download reports
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,176 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Add Doctor - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-user-plus"></i> Add New Doctor</h1>
+                <p class="lead">Register a new doctor to the hospital system</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add Doctor Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Messages -->
+                {% for mes in messages %}
+                <div class="alert alert-modern alert-info alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle"></i> {{ mes }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user-edit"></i> Doctor Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="" method="post" enctype="multipart/form-data" class="form-modern">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">
+                                        <i class="fas fa-user text-primary"></i> Full Name *
+                                    </label>
+                                    {{ form.name }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="specialization" class="form-label">
+                                        <i class="fas fa-stethoscope text-success"></i> Specialization *
+                                    </label>
+                                    {{ form.specialization }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope text-info"></i> Email Address *
+                                    </label>
+                                    {{ form.email }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">
+                                        <i class="fas fa-phone text-warning"></i> Phone Number *
+                                    </label>
+                                    {{ form.phone }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="qualification" class="form-label">
+                                        <i class="fas fa-graduation-cap text-primary"></i> Qualification *
+                                    </label>
+                                    {{ form.qualification }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="experience" class="form-label">
+                                        <i class="fas fa-briefcase text-success"></i> Experience (Years) *
+                                    </label>
+                                    {{ form.experience }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="image" class="form-label">
+                                    <i class="fas fa-camera text-info"></i> Doctor Image (Optional)
+                                </label>
+                                {{ form.image }}
+                                <small class="text-muted d-block mt-1">
+                                    <i class="fas fa-info-circle"></i> Upload a professional photo (JPG, PNG)
+                                </small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="password" class="form-label">
+                                        <i class="fas fa-lock text-danger"></i> Password *
+                                    </label>
+                                    {{ form.password }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="confirm_password" class="form-label">
+                                        <i class="fas fa-lock text-danger"></i> Confirm Password *
+                                    </label>
+                                    {{ form.confirm_Password }}
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary-modern btn-modern btn-lg">
+                                    <i class="fas fa-save"></i> Register Doctor
+                                </button>
+                                <a href="{% url 'Doctor_Details' %}" class="btn btn-outline-secondary btn-modern">
+                                    <i class="fas fa-arrow-left"></i> Back to Doctors List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Information Card -->
+                <div class="card card-modern mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Important Notes</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Doctor credentials will be sent via email
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> All fields marked with * are mandatory
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Email must be unique for each doctor
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-success"></i> Password should be strong and secure
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

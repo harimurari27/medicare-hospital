@@ -1,0 +1,210 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Patient Dashboard - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Patient_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Book_Appointments' %}">Book Appointment</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Payment' %}">Payments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Reports' %}">Reports</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-user-injured"></i> Patient Dashboard</h1>
+                <p class="lead">Welcome back! Manage your appointments, view reports, and track your health journey</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-heartbeat"></i> Your Health</h5>
+                    <h3>Stay Healthy</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block contents %}
+<!-- Dashboard Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- Quick Actions -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="dashboard-card card-blue animate-fade-in">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h3>Book</h3>
+                    <p>New Appointment</p>
+                    <a href="{% url 'Book_Appointments' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-green animate-fade-in" style="animation-delay: 0.1s;">
+                    <i class="fas fa-file-medical-alt"></i>
+                    <h3>View</h3>
+                    <p>Medical Reports</p>
+                    <a href="{% url 'Reports' %}" class="btn btn-sm btn-success-modern btn-modern mt-2">View Reports</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-teal animate-fade-in" style="animation-delay: 0.2s;">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Make</h3>
+                    <p>Payment</p>
+                    <a href="{% url 'Payment' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">Pay Now</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-purple animate-fade-in" style="animation-delay: 0.3s;">
+                    <i class="fas fa-download"></i>
+                    <h3>Download</h3>
+                    <p>PDF Reports</p>
+                    <a href="{% url 'download_report' %}" class="btn btn-sm btn-danger-modern btn-modern mt-2">Download</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle"></i> How to Use Patient Portal</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-primary text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Book Appointment</h6>
+                                        <p class="text-muted small mb-0">Select your preferred doctor and time slot to book an appointment</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-success text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Wait for Approval</h6>
+                                        <p class="text-muted small mb-0">Admin will review and approve your appointment request</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-info text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Consult Doctor</h6>
+                                        <p class="text-muted small mb-0">Doctor will review your case and prescribe medication</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-warning text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-file-download"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Get Reports</h6>
+                                        <p class="text-muted small mb-0">View and download your medical reports and prescriptions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-phone-alt"></i> Emergency Contact</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-ambulance fa-3x text-danger mb-3"></i>
+                            <h4 class="text-danger fw-bold">Emergency</h4>
+                            <h2 class="fw-bold">108</h2>
+                        </div>
+                        <hr>
+                        <div class="mb-2">
+                            <i class="fas fa-hospital text-primary"></i>
+                            <strong>Hospital:</strong> 8498877585
+                        </div>
+                        <div class="mb-2">
+                            <i class="fas fa-envelope text-info"></i>
+                            <strong>Email:</strong> info@medicare.com
+                        </div>
+                        <div>
+                            <i class="fas fa-clock text-warning"></i>
+                            <strong>Hours:</strong> 24/7 Available
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tips -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Health Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-apple-alt fa-2x text-success mb-2"></i>
+                                    <h6 class="fw-bold">Eat Healthy</h6>
+                                    <p class="text-muted small">Maintain a balanced diet with fruits and vegetables</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-running fa-2x text-primary mb-2"></i>
+                                    <h6 class="fw-bold">Stay Active</h6>
+                                    <p class="text-muted small">Exercise regularly for at least 30 minutes daily</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-bed fa-2x text-info mb-2"></i>
+                                    <h6 class="fw-bold">Sleep Well</h6>
+                                    <p class="text-muted small">Get 7-8 hours of quality sleep every night</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% endblock %}

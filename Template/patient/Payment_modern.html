@@ -1,0 +1,349 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Payment - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Patient_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Book_Appointments' %}">Book Appointment</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Payment' %}">Payments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Reports' %}">Reports</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-credit-card"></i> Payment Portal</h1>
+                <p class="lead">Complete your payment to access medical reports</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Messages -->
+                {% for mes in messages %}
+                <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> {{ mes }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+
+                <!-- Payment Summary Card -->
+                <div class="card card-modern mb-4">
+                    <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <h5 class="mb-0 text-white"><i class="fas fa-file-invoice-dollar"></i> Payment Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Patient Name</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-user text-primary"></i> {{ name }}</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small">Total Amount</label>
+                                <h3 class="text-success mb-0"><i class="fas fa-rupee-sign"></i> {{ amount }}</h3>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="bg-light p-3 rounded">
+                            <p class="mb-2"><strong>Payment includes:</strong></p>
+                            <ul class="mb-0">
+                                <li>Consultation fees</li>
+                                <li>Prescribed medications</li>
+                                <li>Diagnostic tests (if any)</li>
+                                <li>Medical reports</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selection -->
+                <div class="card card-modern mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-wallet"></i> Select Payment Method</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="payment-method-card" onclick="selectPaymentMethod('upi')" id="upi-card">
+                                    <div class="text-center p-4">
+                                        <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                                        <h5 class="fw-bold">UPI Payment</h5>
+                                        <p class="text-muted small mb-0">Pay using UPI, Cards, Net Banking</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="payment-method-card" onclick="selectPaymentMethod('cash')" id="cash-card">
+                                    <div class="text-center p-4">
+                                        <i class="fas fa-money-bill-wave fa-3x text-success mb-3"></i>
+                                        <h5 class="fw-bold">Cash Payment</h5>
+                                        <p class="text-muted small mb-0">Pay at hospital counter</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI Payment Form (Hidden by default) -->
+                <div class="card card-modern" id="upi-form" style="display: none;">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-credit-card"></i> UPI Payment Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" class="form-modern" id="upiPaymentForm">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="patient_name" value="{{ name }}">
+                            <input type="hidden" name="amount" value="{{ amount }}">
+                            <input type="hidden" name="status" value="Paid">
+                            <input type="hidden" name="payment_method" value="UPI">
+
+                            <div class="mb-3">
+                                <label for="cardholdername" class="form-label">
+                                    <i class="fas fa-user text-primary"></i> Cardholder Name *
+                                </label>
+                                <input type="text" class="form-control" id="cardholdername" name="cardholdername" placeholder="Enter name on card" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cardnumber" class="form-label">
+                                    <i class="fas fa-credit-card text-success"></i> Card Number *
+                                </label>
+                                <input type="text" class="form-control" id="cardnumber" name="cardnumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                <small class="text-muted">
+                                    <i class="fas fa-lock"></i> Your payment information is secure
+                                </small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="expdate" class="form-label">
+                                        <i class="fas fa-calendar text-info"></i> Expiry Date *
+                                    </label>
+                                    <input type="text" class="form-control" id="expdate" name="expdate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="cvv" class="form-label">
+                                        <i class="fas fa-lock text-danger"></i> CVV *
+                                    </label>
+                                    <input type="password" class="form-control" id="cvv" name="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> <strong>Note:</strong> After successful payment, you can download your medical reports.
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success-modern btn-modern btn-lg">
+                                    <i class="fas fa-check-circle"></i> Pay ₹{{ amount }}
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-modern" onclick="resetPaymentMethod()">
+                                    <i class="fas fa-arrow-left"></i> Change Payment Method
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Cash Payment Form (Hidden by default) -->
+                <div class="card card-modern" id="cash-form" style="display: none;">
+                    <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);">
+                        <h5 class="mb-0 text-white"><i class="fas fa-money-bill-wave"></i> Cash Payment</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" class="form-modern" id="cashPaymentForm">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="patient_name" value="{{ name }}">
+                            <input type="hidden" name="amount" value="{{ amount }}">
+                            <input type="hidden" name="status" value="Paid">
+                            <input type="hidden" name="payment_method" value="Cash">
+
+                            <div class="text-center py-4">
+                                <i class="fas fa-hospital fa-4x text-success mb-4"></i>
+                                <h4 class="mb-3">Pay at Hospital Counter</h4>
+                                <div class="alert alert-success">
+                                    <h5 class="mb-3"><i class="fas fa-rupee-sign"></i> Amount to Pay: ₹{{ amount }}</h5>
+                                    <p class="mb-0"><strong>Patient Name:</strong> {{ name }}</p>
+                                </div>
+                                <hr>
+                                <div class="bg-light p-4 rounded mb-4">
+                                    <h6 class="fw-bold mb-3">Instructions:</h6>
+                                    <ul class="text-start">
+                                        <li class="mb-2">Visit the hospital reception/billing counter</li>
+                                        <li class="mb-2">Provide your name and patient ID</li>
+                                        <li class="mb-2">Pay ₹{{ amount }} in cash</li>
+                                        <li class="mb-2">Collect your payment receipt</li>
+                                        <li>After payment confirmation, you can download reports</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success-modern btn-modern btn-lg">
+                                    <i class="fas fa-check-circle"></i> Confirm Cash Payment
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-modern" onclick="resetPaymentMethod()">
+                                    <i class="fas fa-arrow-left"></i> Change Payment Method
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Security Information -->
+                <div class="card card-modern mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-shield-alt text-success"></i> Secure Payment</h6>
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-lock fa-2x text-success mb-2"></i>
+                                <p class="small mb-0"><strong>SSL Encrypted</strong><br>Your data is protected</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                                <p class="small mb-0"><strong>Secure Gateway</strong><br>Safe transactions</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <i class="fas fa-check-circle fa-2x text-info mb-2"></i>
+                                <p class="small mb-0"><strong>Verified</strong><br>Trusted platform</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accepted Payment Methods -->
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        <i class="fab fa-cc-visa fa-2x me-2"></i>
+                        <i class="fab fa-cc-mastercard fa-2x me-2"></i>
+                        <i class="fab fa-cc-amex fa-2x me-2"></i>
+                        <i class="fas fa-credit-card fa-2x me-2"></i>
+                        <i class="fas fa-money-bill-wave fa-2x"></i>
+                    </small>
+                    <p class="text-muted small mt-2">We accept UPI, Cards, Net Banking, and Cash</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-method-card {
+        border: 3px solid #e9ecef;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .payment-method-card:hover {
+        border-color: #667eea;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .payment-method-card.selected {
+        border-color: #667eea;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function selectPaymentMethod(method) {
+        // Remove selected class from all cards
+        document.getElementById('upi-card').classList.remove('selected');
+        document.getElementById('cash-card').classList.remove('selected');
+
+        // Hide all forms
+        document.getElementById('upi-form').style.display = 'none';
+        document.getElementById('cash-form').style.display = 'none';
+
+        // Show selected method
+        if (method === 'upi') {
+            document.getElementById('upi-card').classList.add('selected');
+            document.getElementById('upi-form').style.display = 'block';
+            // Scroll to form
+            document.getElementById('upi-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (method === 'cash') {
+            document.getElementById('cash-card').classList.add('selected');
+            document.getElementById('cash-form').style.display = 'block';
+            // Scroll to form
+            document.getElementById('cash-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function resetPaymentMethod() {
+        // Remove selected class from all cards
+        document.getElementById('upi-card').classList.remove('selected');
+        document.getElementById('cash-card').classList.remove('selected');
+
+        // Hide all forms
+        document.getElementById('upi-form').style.display = 'none';
+        document.getElementById('cash-form').style.display = 'none';
+
+        // Scroll back to payment method selection
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Format card number with spaces (only for UPI form)
+    const cardNumberInput = document.getElementById('cardnumber');
+    if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+    }
+
+    // Format expiry date (only for UPI form)
+    const expDateInput = document.getElementById('expdate');
+    if (expDateInput) {
+        expDateInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+    }
+
+    // Only allow numbers in CVV (only for UPI form)
+    const cvvInput = document.getElementById('cvv');
+    if (cvvInput) {
+        cvvInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+    }
+</script>
+{% endblock %}

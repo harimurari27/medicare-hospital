@@ -1,0 +1,175 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}View Appointments - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-calendar-check"></i> Appointment Management</h1>
+                <p class="lead">Review and approve pending patient appointments</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-clock"></i> Pending</h5>
+                    <h3>{{ appointment|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointments Table -->
+<section class="py-5">
+    <div class="container">
+        <!-- Messages -->
+        {% for mes in messages %}
+        <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> {{ mes }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+
+        <div class="card card-modern">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Pending Appointments ({{ appointment|length }})</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Patient Name</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>Address</th>
+                                <th>Department</th>
+                                <th>Doctor</th>
+                                <th>Referral</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for app in appointment %}
+                            <tr>
+                                <td><strong>{{ forloop.counter }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user text-primary"></i> <strong>{{ app.name }}</strong>
+                                </td>
+                                <td>
+                                    <i class="fas fa-phone text-success"></i> {{ app.phone }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">{{ app.age }} years</span>
+                                </td>
+                                <td>{{ app.address }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ app.problem }}</span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-user-md text-success"></i> {{ app.doctor_name }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ app.referral }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">{{ app.status }}</span>
+                                </td>
+                                <td>
+                                    <a href="{% url 'Add_Appointments' app.id %}" class="btn btn-sm btn-success-modern" onclick="return confirm('Approve this appointment?')">
+                                        <i class="fas fa-check"></i> Approve
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="10" class="text-center py-5">
+                                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">No pending appointments at the moment</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card card-modern">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Appointment Approval Process</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>1</strong>
+                                    </div>
+                                    <p class="small mb-0">Patient books appointment</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>2</strong>
+                                    </div>
+                                    <p class="small mb-0">Admin reviews details</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>3</strong>
+                                    </div>
+                                    <p class="small mb-0">Admin approves appointment</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>4</strong>
+                                    </div>
+                                    <p class="small mb-0">Doctor sees patient</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

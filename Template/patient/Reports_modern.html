@@ -1,0 +1,250 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Medical Reports - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Patient_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Book_Appointments' %}">Book Appointment</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Payment' %}">Payments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Reports' %}">Reports</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-file-medical"></i> Medical Reports</h1>
+                <p class="lead">View your prescription and medical reports</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reports Section -->
+<section class="py-5">
+    <div class="container">
+        <!-- Messages -->
+        {% for mes in messages %}
+        <div class="alert alert-modern alert-warning alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle"></i> {{ mes }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+
+        {% if data and data1 %}
+        <div class="row">
+            <!-- Prescription Card -->
+            <div class="col-lg-6 mb-4">
+                <div class="card card-modern h-100">
+                    <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #43a047 0%, #1b5e20 100%);">
+                        <h5 class="mb-0 text-white"><i class="fas fa-prescription"></i> Prescription Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="text-muted small">Patient Name</label>
+                            <p class="fw-bold"><i class="fas fa-user text-primary"></i> {{ data.name }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Doctor Name</label>
+                            <p class="fw-bold"><i class="fas fa-user-md text-success"></i> {{ data.doctor_name }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Prescription</label>
+                            <div class="p-3 bg-light rounded">
+                                <p class="mb-0">{{ data.prescription }}</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Tests Ordered</label>
+                            <p class="mb-0">
+                                {% if data.tests == 'none' %}
+                                    <span class="badge bg-secondary">No Tests Required</span>
+                                {% elif data.tests == 'blood' %}
+                                    <span class="badge bg-danger">Blood Test</span>
+                                {% elif data.tests == 'xray' %}
+                                    <span class="badge bg-info">X-Ray</span>
+                                {% elif data.tests == 'mri' %}
+                                    <span class="badge bg-warning text-dark">MRI Scan</span>
+                                {% elif data.tests == 'ct' %}
+                                    <span class="badge bg-primary">CT Scan</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ data.tests }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Admission Status</label>
+                            <p class="mb-0">
+                                {% if data.admitted == 'Yes' %}
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-hospital"></i> Admission Required
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-home"></i> Outpatient Treatment
+                                    </span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div>
+                            <label class="text-muted small">Status</label>
+                            <p class="mb-0">
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle"></i> {{ data.medication }}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointment Details Card -->
+            <div class="col-lg-6 mb-4">
+                <div class="card card-modern h-100">
+                    <div class="card-header bg-gradient" style="background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);">
+                        <h5 class="mb-0 text-white"><i class="fas fa-calendar-check"></i> Appointment Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="text-muted small">Patient Name</label>
+                            <p class="fw-bold"><i class="fas fa-user text-primary"></i> {{ data1.name }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Phone Number</label>
+                            <p class="fw-bold"><i class="fas fa-phone text-success"></i> {{ data1.phone }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Age</label>
+                            <p class="fw-bold"><i class="fas fa-birthday-cake text-info"></i> {{ data1.age }} years</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Address</label>
+                            <p class="mb-0">{{ data1.address }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Department</label>
+                            <p class="mb-0">
+                                <span class="badge bg-primary">{{ data1.problem }}</span>
+                            </p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Assigned Doctor</label>
+                            <p class="fw-bold"><i class="fas fa-user-md text-success"></i> {{ data1.doctor_name }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <label class="text-muted small">Referral Source</label>
+                            <p class="mb-0">
+                                <span class="badge bg-secondary">{{ data1.referral }}</span>
+                            </p>
+                        </div>
+                        <div>
+                            <label class="text-muted small">Appointment Status</label>
+                            <p class="mb-0">
+                                <span class="badge bg-success">{{ data1.status }}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-modern">
+                    <div class="card-body text-center">
+                        <h5 class="mb-4">Download Your Medical Report</h5>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="{% url 'download_report' %}" class="btn btn-primary-modern btn-modern btn-lg">
+                                <i class="fas fa-download"></i> Download PDF Report
+                            </a>
+                            <a href="{% url 'Payment' %}" class="btn btn-success-modern btn-modern btn-lg">
+                                <i class="fas fa-credit-card"></i> Make Payment
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- No Reports Available -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-modern">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-file-medical fa-4x text-muted mb-4"></i>
+                        <h4 class="mb-3">No Medical Reports Available</h4>
+                        <p class="text-muted mb-4">You haven't received any prescription yet. Please book an appointment first.</p>
+                        <a href="{% url 'Book_Appointments' %}" class="btn btn-primary-modern btn-modern">
+                            <i class="fas fa-calendar-plus"></i> Book Appointment
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Information Card -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card card-modern">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> How to Access Reports</h6>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>1</strong>
+                                    </div>
+                                    <p class="small mb-0">Book appointment with doctor</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>2</strong>
+                                    </div>
+                                    <p class="small mb-0">Doctor prescribes medication</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>3</strong>
+                                    </div>
+                                    <p class="small mb-0">View reports here</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 50px; height: 50px;">
+                                        <strong>4</strong>
+                                    </div>
+                                    <p class="small mb-0">Download PDF report</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

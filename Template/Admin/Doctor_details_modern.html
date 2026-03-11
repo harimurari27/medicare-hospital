@@ -1,0 +1,139 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Doctor Details - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-user-md"></i> Doctor Management</h1>
+                <p class="lead">View and manage all registered doctors</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <a href="{% url 'Add_Doctor' %}" class="btn btn-light btn-modern">
+                    <i class="fas fa-plus-circle"></i> Add New Doctor
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Doctors Table -->
+<section class="py-5">
+    <div class="container">
+        <!-- Messages -->
+        {% for mes in messages %}
+        <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> {{ mes }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+
+        <div class="card card-modern">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Doctors ({{ Doctor_data|length }})</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Specialization</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Qualification</th>
+                                <th>Experience</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for doc in Doctor_data %}
+                            <tr>
+                                <td><strong>{{ forloop.counter }}</strong></td>
+                                <td>
+                                    {% if doc.image %}
+                                        <img src="{{ doc.image.url }}" alt="{{ doc.name }}" class="rounded-circle" style="width: 50px; height: 50px; object-fit: cover; border: 3px solid #667eea;">
+                                    {% else %}
+                                        <div class="rounded-circle bg-gradient d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold;">
+                                            {{ doc.name|first }}
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ doc.name }}</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary">{{ doc.specialization }}</span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-envelope text-muted"></i> {{ doc.email }}
+                                </td>
+                                <td>
+                                    <i class="fas fa-phone text-muted"></i> {{ doc.phone }}
+                                </td>
+                                <td>{{ doc.qualification }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ doc.experience }} years</span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'Update_Doctor_Details' doc.id %}" class="btn btn-sm btn-primary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'Delete_Doctor_Details' doc.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this doctor?')" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <i class="fas fa-user-md fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">No doctors found. Add your first doctor!</p>
+                                    <a href="{% url 'Add_Doctor' %}" class="btn btn-primary-modern btn-modern">
+                                        <i class="fas fa-plus"></i> Add Doctor
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

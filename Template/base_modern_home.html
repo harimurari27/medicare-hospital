@@ -1,0 +1,146 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 animate-fade-in">
+                <h1>Welcome to MediCare</h1>
+                <p class="lead">Your Health, Our Priority. Experience world-class healthcare management with cutting-edge technology and compassionate care.</p>
+                <div class="mt-4">
+                    <a href="{% url 'Patient_Register' %}" class="btn btn-light btn-modern me-3">
+                        <i class="fas fa-user-plus"></i> Register Now
+                    </a>
+
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'images/slider-img.jpg' %}" alt="Hospital" class="img-fluid rounded" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Our Services</h2>
+            <p class="text-muted">Comprehensive healthcare solutions at your fingertips</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="dashboard-card card-blue">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Expert Doctors</h3>
+                    <p>Highly qualified medical professionals dedicated to your health</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card card-green">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Easy Appointments</h3>
+                    <p>Book appointments online with just a few clicks</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card card-teal">
+                    <i class="fas fa-file-medical"></i>
+                    <h3>Digital Records</h3>
+                    <p>Access your medical records anytime, anywhere</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Access Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Quick Access</h2>
+            <p class="text-muted">Choose your portal to get started</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card card-modern text-center">
+                    <div class="card-body">
+                        <i class="fas fa-user-injured fa-4x text-primary mb-3"></i>
+                        <h4>Patient Portal</h4>
+                        <p class="text-muted">Register, book appointments, and manage your health records</p>
+                        <a href="{% url 'Patient_Login' %}" class="btn btn-primary-modern btn-modern">
+                            <i class="fas fa-sign-in-alt"></i> Patient Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card card-modern text-center">
+                    <div class="card-body">
+                        <i class="fas fa-stethoscope fa-4x text-success mb-3"></i>
+                        <h4>Doctor Portal</h4>
+                        <p class="text-muted">View patients, prescribe medications, and manage appointments</p>
+                        <a href="{% url 'Doctor_Login' %}" class="btn btn-success-modern btn-modern">
+                            <i class="fas fa-sign-in-alt"></i> Doctor Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card card-modern text-center">
+                    <div class="card-body">
+                        <i class="fas fa-user-shield fa-4x text-danger mb-3"></i>
+                        <h4>Admin Portal</h4>
+                        <p class="text-muted">Manage doctors, appointments, and hospital operations</p>
+                        <a href="{% url 'Admin_login' %}" class="btn btn-danger-modern btn-modern">
+                            <i class="fas fa-sign-in-alt"></i> Admin Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="dashboard-card card-blue">
+                    <i class="fas fa-users"></i>
+                    <h3>5000+</h3>
+                    <p>Happy Patients</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-green">
+                    <i class="fas fa-user-md"></i>
+                    <h3>50+</h3>
+                    <p>Expert Doctors</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-teal">
+                    <i class="fas fa-hospital"></i>
+                    <h3>15+</h3>
+                    <p>Departments</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-purple">
+                    <i class="fas fa-award"></i>
+                    <h3>25+</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

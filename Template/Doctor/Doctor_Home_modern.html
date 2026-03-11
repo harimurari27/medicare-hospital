@@ -1,0 +1,210 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Doctor Dashboard - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Home_page' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Show_Patients' %}">My Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-stethoscope"></i> Doctor Dashboard</h1>
+                <p class="lead">Welcome Doctor! Manage your patients, prescribe medications, and provide quality care</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-calendar"></i> Today's Date</h5>
+                    <h3 id="currentDate"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block contents %}
+<!-- Dashboard Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="dashboard-card card-blue animate-fade-in">
+                    <i class="fas fa-users"></i>
+                    <h3>My Patients</h3>
+                    <p>View assigned patients</p>
+                    <a href="{% url 'Show_Patients' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">View All</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card card-green animate-fade-in" style="animation-delay: 0.1s;">
+                    <i class="fas fa-prescription"></i>
+                    <h3>Prescriptions</h3>
+                    <p>Write prescriptions</p>
+                    <a href="{% url 'Show_Patients' %}" class="btn btn-sm btn-success-modern btn-modern mt-2">Prescribe</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card card-teal animate-fade-in" style="animation-delay: 0.2s;">
+                    <i class="fas fa-file-medical"></i>
+                    <h3>Reports</h3>
+                    <p>Patient medical reports</p>
+                    <a href="{% url 'Show_Patients' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">View Reports</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Cards -->
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-tasks"></i> Doctor Responsibilities</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-primary text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Review Patients</h6>
+                                        <p class="text-muted small mb-0">Check approved appointments and patient details</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-success text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-notes-medical"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Diagnose & Prescribe</h6>
+                                        <p class="text-muted small mb-0">Provide diagnosis and prescribe medications</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-info text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-vial"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Order Tests</h6>
+                                        <p class="text-muted small mb-0">Recommend necessary medical tests</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-start">
+                                    <div class="bg-warning text-white rounded-circle p-3 me-3">
+                                        <i class="fas fa-hospital-user"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold">Admission Decision</h6>
+                                        <p class="text-muted small mb-0">Decide if patient needs admission</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle"></i> Quick Info</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3">
+                                <i class="fas fa-clock text-primary"></i>
+                                <strong>Working Hours:</strong>
+                                <p class="text-muted small mb-0">9:00 AM - 5:00 PM</p>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-phone text-success"></i>
+                                <strong>Contact:</strong>
+                                <p class="text-muted small mb-0">8498877585</p>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-envelope text-info"></i>
+                                <strong>Email:</strong>
+                                <p class="text-muted small mb-0">doctor@medicare.com</p>
+                            </li>
+                            <li>
+                                <i class="fas fa-hospital text-danger"></i>
+                                <strong>Department:</strong>
+                                <p class="text-muted small mb-0">General Medicine</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Guidelines -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-book-medical"></i> Medical Guidelines</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-shield-virus fa-2x text-primary mb-2"></i>
+                                    <h6 class="fw-bold">Patient Safety</h6>
+                                    <p class="text-muted small">Always prioritize patient safety and well-being</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-file-prescription fa-2x text-success mb-2"></i>
+                                    <h6 class="fw-bold">Accurate Diagnosis</h6>
+                                    <p class="text-muted small">Ensure thorough examination before prescribing</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <i class="fas fa-user-shield fa-2x text-info mb-2"></i>
+                                    <h6 class="fw-bold">Confidentiality</h6>
+                                    <p class="text-muted small">Maintain patient privacy and confidentiality</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Display current date
+    const dateElement = document.getElementById('currentDate');
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = today.toLocaleDateString('en-US', options);
+</script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-user-shield"></i> Administrator Dashboard</h1>
+                <p class="lead">Manage hospital operations, doctors, patients, and appointments efficiently</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-calendar"></i> Today's Date</h5>
+                    <h3 id="currentDate"></h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block contents %}
+<!-- Dashboard Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="dashboard-card card-blue animate-fade-in">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Total Doctors</h3>
+                    <p>Manage medical staff</p>
+                    <a href="{% url 'Doctor_Details' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">View All</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-green animate-fade-in" style="animation-delay: 0.1s;">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Appointments</h3>
+                    <p>Pending approvals</p>
+                    <a href="{% url 'View_Appointments' %}" class="btn btn-sm btn-success-modern btn-modern mt-2">View All</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-teal animate-fade-in" style="animation-delay: 0.2s;">
+                    <i class="fas fa-users"></i>
+                    <h3>Patients</h3>
+                    <p>All patient records</p>
+                    <a href="{% url 'All_Patient_information' %}" class="btn btn-sm btn-primary-modern btn-modern mt-2">View All</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-purple animate-fade-in" style="animation-delay: 0.3s;">
+                    <i class="fas fa-pills"></i>
+                    <h3>Medications</h3>
+                    <p>Prescription records</p>
+                    <a href="{% url 'Medication_view_admin' %}" class="btn btn-sm btn-danger-modern btn-modern mt-2">View All</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-tasks"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-3">
+                            <a href="{% url 'Add_Doctor' %}" class="btn btn-primary-modern btn-modern">
+                                <i class="fas fa-user-plus"></i> Add New Doctor
+                            </a>
+                            <a href="{% url 'View_Appointments' %}" class="btn btn-success-modern btn-modern">
+                                <i class="fas fa-check-circle"></i> Approve Appointments
+                            </a>
+                            <a href="{% url 'Doctor_Details' %}" class="btn btn-primary-modern btn-modern">
+                                <i class="fas fa-edit"></i> Manage Doctors
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-info-circle"></i> System Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-3">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <strong>System Status:</strong> <span class="badge bg-success">Online</span>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-database text-primary"></i>
+                                <strong>Database:</strong> <span class="badge bg-primary">Connected</span>
+                            </li>
+                            <li class="mb-3">
+                                <i class="fas fa-shield-alt text-info"></i>
+                                <strong>Security:</strong> <span class="badge bg-info">Active</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock text-warning"></i>
+                                <strong>Last Backup:</strong> <span class="text-muted">Today, 2:00 AM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Display current date
+    const dateElement = document.getElementById('currentDate');
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = today.toLocaleDateString('en-US', options);
+</script>
+{% endblock %}

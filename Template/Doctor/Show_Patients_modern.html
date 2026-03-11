@@ -1,0 +1,154 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}My Patients - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Home_page' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Show_Patients' %}">My Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-users"></i> My Patients</h1>
+                <p class="lead">View and manage your assigned patients</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-user-injured"></i> Total Patients</h5>
+                    <h3>{{ Patient_data|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Patients Table -->
+<section class="py-5">
+    <div class="container">
+        <!-- Messages -->
+        {% for mes in messages %}
+        <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle"></i> {{ mes }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+
+        <div class="card card-modern">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> Assigned Patients ({{ Patient_data|length }})</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Patient Name</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>Address</th>
+                                <th>Problem</th>
+                                <th>Referral</th>
+                                <th>Report</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in Patient_data %}
+                            <tr>
+                                <td><strong>{{ forloop.counter }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user text-primary"></i> <strong>{{ patient.name }}</strong>
+                                </td>
+                                <td>
+                                    <i class="fas fa-phone text-success"></i> {{ patient.phone }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">{{ patient.age }} years</span>
+                                </td>
+                                <td>{{ patient.address }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ patient.problem }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ patient.referral }}</span>
+                                </td>
+                                <td>
+                                    {% if patient.upload_report %}
+                                        <a href="{{ patient.upload_report.url }}" target="_blank" class="btn btn-sm btn-info" title="View Report">
+                                            <i class="fas fa-file-pdf"></i> View
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted small">No report</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'Medication' patient.id %}" class="btn btn-sm btn-success-modern">
+                                        <i class="fas fa-prescription"></i> Prescribe
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <i class="fas fa-user-injured fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">No patients assigned yet</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card card-modern">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Patient Management Guidelines</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-file-medical fa-2x text-primary mb-2"></i>
+                                    <h6 class="fw-bold">Review Reports</h6>
+                                    <p class="text-muted small">Check patient's uploaded medical reports before consultation</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-stethoscope fa-2x text-success mb-2"></i>
+                                    <h6 class="fw-bold">Diagnose</h6>
+                                    <p class="text-muted small">Examine patient details and provide accurate diagnosis</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-prescription fa-2x text-info mb-2"></i>
+                                    <h6 class="fw-bold">Prescribe</h6>
+                                    <p class="text-muted small">Write prescription, order tests, and decide on admission</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

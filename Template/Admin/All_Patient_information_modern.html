@@ -1,0 +1,175 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}All Patients - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-users"></i> Patient Information</h1>
+                <p class="lead">View and manage all patient records and appointments</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-user-injured"></i> Total Patients</h5>
+                    <h3>{{ Patient_data|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Patients Table -->
+<section class="py-5">
+    <div class="container">
+        <div class="card card-modern">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Patient Records ({{ Patient_data|length }})</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Patient Name</th>
+                                <th>Phone</th>
+                                <th>Age</th>
+                                <th>Address</th>
+                                <th>Department</th>
+                                <th>Doctor</th>
+                                <th>Referral</th>
+                                <th>Status</th>
+                                <th>Medication</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for patient in Patient_data %}
+                            <tr>
+                                <td><strong>{{ forloop.counter }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user text-primary"></i> <strong>{{ patient.name }}</strong>
+                                </td>
+                                <td>
+                                    <i class="fas fa-phone text-success"></i> {{ patient.phone }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">{{ patient.age }} years</span>
+                                </td>
+                                <td>{{ patient.address }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ patient.problem }}</span>
+                                </td>
+                                <td>
+                                    <i class="fas fa-user-md text-success"></i> {{ patient.doctor_name }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ patient.referral }}</span>
+                                </td>
+                                <td>
+                                    {% if patient.status == 'Approved' %}
+                                        <span class="badge bg-success">{{ patient.status }}</span>
+                                    {% elif patient.status == 'Pending' %}
+                                        <span class="badge bg-warning text-dark">{{ patient.status }}</span>
+                                        <a href="{% url 'Approve_Patient' patient.id %}" class="btn btn-sm btn-success mt-1" title="Approve Patient">
+                                            <i class="fas fa-check"></i> Approve
+                                        </a>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ patient.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if patient.medication == 'Sended' %}
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check"></i> Sent
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            <i class="fas fa-clock"></i> Pending
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'View_patient_payments' patient.id %}" class="btn btn-sm btn-primary" title="Set Payment">
+                                        <i class="fas fa-dollar-sign"></i> Payment
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="11" class="text-center py-5">
+                                    <i class="fas fa-user-injured fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">No patient records found</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mt-4 g-4">
+            <div class="col-md-3">
+                <div class="dashboard-card card-blue">
+                    <i class="fas fa-users"></i>
+                    <h3>{{ Patient_data|length }}</h3>
+                    <p>Total Patients</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-green">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>{% for p in Patient_data %}{% if p.status == 'Approved' %}1{% endif %}{% endfor %}</h3>
+                    <p>Approved</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-teal">
+                    <i class="fas fa-pills"></i>
+                    <h3>{% for p in Patient_data %}{% if p.medication == 'Sended' %}1{% endif %}{% endfor %}</h3>
+                    <p>Medications Sent</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-purple">
+                    <i class="fas fa-clock"></i>
+                    <h3>{% for p in Patient_data %}{% if p.status == 'Pending' %}1{% endif %}{% endfor %}</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

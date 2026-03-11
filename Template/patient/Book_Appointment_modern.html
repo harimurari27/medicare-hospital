@@ -1,0 +1,161 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Book Appointment - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Patient_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Book_Appointments' %}">Book Appointment</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Payment' %}">Payments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Reports' %}">Reports</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-calendar-plus"></i> Book an Appointment</h1>
+                <p class="lead">Schedule your consultation with our expert doctors</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Appointment Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Messages -->
+                {% for mes in messages %}
+                <div class="alert alert-modern alert-info alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle"></i> {{ mes }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user-edit"></i> Appointment Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="{% url 'Book_Appointments' %}" enctype="multipart/form-data" class="form-modern">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_name" class="form-label">
+                                        <i class="fas fa-user text-primary"></i> Full Name *
+                                    </label>
+                                    {{ App_form.name }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_phone" class="form-label">
+                                        <i class="fas fa-phone text-success"></i> Phone Number *
+                                    </label>
+                                    {{ App_form.phone }}
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_age" class="form-label">
+                                        <i class="fas fa-birthday-cake text-info"></i> Age *
+                                    </label>
+                                    {{ App_form.age }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_referral" class="form-label">
+                                        <i class="fas fa-hand-point-right text-warning"></i> Referral Source *
+                                    </label>
+                                    {{ App_form.referral }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_address" class="form-label">
+                                    <i class="fas fa-map-marker-alt text-danger"></i> Address *
+                                </label>
+                                {{ App_form.address }}
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_problem" class="form-label">
+                                        <i class="fas fa-stethoscope text-primary"></i> Consultation Department *
+                                    </label>
+                                    {{ App_form.problem }}
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="id_doctor_name" class="form-label">
+                                        <i class="fas fa-user-md text-success"></i> Select Doctor *
+                                    </label>
+                                    {{ App_form.doctor_name }}
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="id_upload_reports" class="form-label">
+                                    <i class="fas fa-file-upload text-info"></i> Upload Medical Reports (PDF only) *
+                                </label>
+                                {{ App_form.upload_report }}
+                                <small class="text-muted d-block mt-1">
+                                    <i class="fas fa-info-circle"></i> Please upload any previous medical reports or prescriptions
+                                </small>
+                            </div>
+
+                            {{ App_form.medication }}
+                            {{ App_form.status }}
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary-modern btn-modern btn-lg">
+                                    <i class="fas fa-calendar-check"></i> Book Appointment
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Information Card -->
+                <div class="card card-modern mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Important Information</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Your appointment will be reviewed by our admin team
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> You will be notified once your appointment is approved
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success"></i> Please arrive 15 minutes before your scheduled time
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle text-success"></i> Bring your ID proof and previous medical records
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

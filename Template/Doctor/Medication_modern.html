@@ -1,0 +1,201 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Prescribe Medication - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Home_page' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Show_Patients' %}">My Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-12 text-center">
+                <h1><i class="fas fa-prescription"></i> Prescribe Medication</h1>
+                <p class="lead">Write prescription and medical recommendations</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Medication Form -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Messages -->
+                {% for mes in messages %}
+                <div class="alert alert-modern alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> {{ mes }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+
+                <!-- Patient Information Card -->
+                <div class="card card-modern mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-user"></i> Patient Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Patient Name</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-user text-primary"></i> {{ form.name }}</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Phone Number</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-phone text-success"></i> {{ form.phone }}</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Age</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-birthday-cake text-info"></i> {{ form.age }} years</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Problem/Department</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-stethoscope text-warning"></i> {{ form.problem }}</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Referral Source</label>
+                                <p class="fw-bold mb-0"><i class="fas fa-hand-point-right text-secondary"></i> {{ form.referral }}</p>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="text-muted small">Medical Report</label>
+                                <p class="fw-bold mb-0">
+                                    {% if form.upload_report %}
+                                        <a href="{{ form.upload_report.url }}" target="_blank" class="btn btn-sm btn-info">
+                                            <i class="fas fa-file-pdf"></i> View Report
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">No report</span>
+                                    {% endif %}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prescription Form Card -->
+                <div class="card card-modern">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-notes-medical"></i> Prescription Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" class="form-modern">
+                            {% csrf_token %}
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">
+                                        <i class="fas fa-user text-primary"></i> Patient Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="name" name="name" value="{{ form.name }}" readonly>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="doctor_name" class="form-label">
+                                        <i class="fas fa-user-md text-success"></i> Doctor Name *
+                                    </label>
+                                    <input type="text" class="form-control" id="doctor_name" name="doctor_name" value="{{ form.doctor_name }}" readonly>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="prescription" class="form-label">
+                                    <i class="fas fa-prescription text-primary"></i> Prescription *
+                                </label>
+                                <textarea class="form-control" id="prescription" name="prescription" rows="6" placeholder="Write detailed prescription including medicines, dosage, and instructions..." required></textarea>
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle"></i> Include medicine names, dosage, frequency, and duration
+                                </small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="tests" class="form-label">
+                                        <i class="fas fa-vial text-info"></i> Tests Required *
+                                    </label>
+                                    <select class="form-select" id="tests" name="tests" required>
+                                        <option value="none">No Tests Required</option>
+                                        <option value="blood">Blood Test</option>
+                                        <option value="xray">X-Ray</option>
+                                        <option value="mri">MRI Scan</option>
+                                        <option value="ct">CT Scan</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="admit" class="form-label">
+                                        <i class="fas fa-hospital text-danger"></i> Admission Required? *
+                                    </label>
+                                    <select class="form-select" id="admit" name="admit" required>
+                                        <option value="No">No - Outpatient Treatment</option>
+                                        <option value="Yes">Yes - Admission Required</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="medication" value="Sended">
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-success-modern btn-modern btn-lg">
+                                    <i class="fas fa-paper-plane"></i> Send Prescription to Patient
+                                </button>
+                                <a href="{% url 'Show_Patients' %}" class="btn btn-outline-secondary btn-modern">
+                                    <i class="fas fa-arrow-left"></i> Back to Patients
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Guidelines Card -->
+                <div class="card card-modern mt-4">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Prescription Guidelines</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Write clear and legible prescriptions
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Include medicine name, dosage, and frequency
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Specify duration of treatment
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Order necessary diagnostic tests
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Decide on admission if required
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-check-circle text-success"></i> Patient will receive prescription instantly
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

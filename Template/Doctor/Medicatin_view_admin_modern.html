@@ -1,0 +1,200 @@
+{% extends 'base_modern.html' %}
+{% load static %}
+
+{% block title %}Medication Records - Hospital Management System{% endblock %}
+
+{% block nav_links %}
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Admin_Home' %}">Dashboard</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Doctor_Details' %}">Doctors</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'View_Appointments' %}">Appointments</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link active" href="{% url 'Medication_view_admin' %}">Medications</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'Add_Doctor' %}">Add Doctor</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'All_Patient_information' %}">Patients</a>
+</li>
+<li class="nav-item">
+    <a class="btn btn-logout" href="{% url 'base' %}">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</li>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1><i class="fas fa-pills"></i> Medication Records</h1>
+                <p class="lead">View all prescriptions and medication details</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="bg-white bg-opacity-25 rounded p-3">
+                    <h5><i class="fas fa-prescription"></i> Total Records</h5>
+                    <h3>{{ data|length }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Medications Table -->
+<section class="py-5">
+    <div class="container">
+        <div class="card card-modern">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Medication Records ({{ data|length }})</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0">
+                        <thead>
+                            <tr>
+                                <th>SL No</th>
+                                <th>Patient Name</th>
+                                <th>Doctor Name</th>
+                                <th>Prescription</th>
+                                <th>Tests Ordered</th>
+                                <th>Admission</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for med in data %}
+                            <tr>
+                                <td><strong>{{ forloop.counter }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user text-primary"></i> <strong>{{ med.name }}</strong>
+                                </td>
+                                <td>
+                                    <i class="fas fa-user-md text-success"></i> {{ med.doctor_name }}
+                                </td>
+                                <td>
+                                    <div style="max-width: 300px;">
+                                        <small>{{ med.prescription }}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if med.tests == 'none' %}
+                                        <span class="badge bg-secondary">No Tests</span>
+                                    {% elif med.tests == 'blood' %}
+                                        <span class="badge bg-danger">Blood Test</span>
+                                    {% elif med.tests == 'xray' %}
+                                        <span class="badge bg-info">X-Ray</span>
+                                    {% elif med.tests == 'mri' %}
+                                        <span class="badge bg-warning text-dark">MRI</span>
+                                    {% elif med.tests == 'ct' %}
+                                        <span class="badge bg-primary">CT Scan</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ med.tests }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if med.admitted == 'Yes' %}
+                                        <span class="badge bg-danger">
+                                            <i class="fas fa-hospital"></i> Admitted
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-home"></i> Not Admitted
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-check"></i> {{ med.medication }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <i class="fas fa-pills fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">No medication records found</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mt-4 g-4">
+            <div class="col-md-3">
+                <div class="dashboard-card card-blue">
+                    <i class="fas fa-prescription"></i>
+                    <h3>{{ data|length }}</h3>
+                    <p>Total Prescriptions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-green">
+                    <i class="fas fa-vial"></i>
+                    <h3>{% for m in data %}{% if m.tests != 'none' %}1{% endif %}{% endfor %}</h3>
+                    <p>Tests Ordered</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-teal">
+                    <i class="fas fa-hospital-user"></i>
+                    <h3>{% for m in data %}{% if m.admitted == 'Yes' %}1{% endif %}{% endfor %}</h3>
+                    <p>Admitted Patients</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card card-purple">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>{{ data|length }}</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card card-modern">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary"></i> Medication Process</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-user-md fa-2x text-primary mb-2"></i>
+                                    <h6 class="fw-bold">Doctor Consultation</h6>
+                                    <p class="text-muted small">Doctor examines patient and diagnoses condition</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-prescription fa-2x text-success mb-2"></i>
+                                    <h6 class="fw-bold">Prescription</h6>
+                                    <p class="text-muted small">Doctor prescribes medication and orders tests</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-file-medical fa-2x text-info mb-2"></i>
+                                    <h6 class="fw-bold">Patient Access</h6>
+                                    <p class="text-muted small">Patient can view and download prescription</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
